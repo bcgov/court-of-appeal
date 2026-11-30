@@ -41,7 +41,9 @@ class StatisticsView(generics.GenericAPIView):
 
 
     def post(self, request):
-        
+        if not user_authorized_for_stats(request):
+            return HttpResponse('Unauthorized User', status=401)
+
         html = request.data['html']
 
         try:                        
