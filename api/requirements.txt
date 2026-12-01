@@ -29,5 +29,6 @@ numpy>=1.19.5
 jsonschema>=3.2.0,<4
 zeep>=4.0.0
 
-setuptools>=65.5.1
+# coreapi still imports pkg_resources, which setuptools 82 removed.
+setuptools>=65.5.1,<82
 certifi==2024.7.4
