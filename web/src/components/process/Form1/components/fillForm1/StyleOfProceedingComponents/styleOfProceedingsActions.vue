@@ -931,7 +931,7 @@ export default class styleOfProceedingsActions extends Vue {
     public enableEdit(){
         this.displayWarning = false;
         this.enableEditParty = true;
-        console.log(this.partyToEdit)
+        //console.log(this.partyToEdit)
         this.party = this.partyToEdit;
         this.partyDataReady = true;
     }
@@ -1170,14 +1170,14 @@ export default class styleOfProceedingsActions extends Vue {
     }
 
     public saveNewStyleOfProceeding(){
-        console.log('save new SOP')
+        //console.log('save new SOP')
         
         const msops = []
         for(const orderInx of this.form1ManualSopOrder){
             msops.push(this.styleOfProceedingsInfo.manualSop[orderInx])
         }
         this.styleOfProceedingsInfo.manualSop = msops;
-        console.log(this.styleOfProceedingsInfo)
+        //console.log(this.styleOfProceedingsInfo)
 
 
         this.UpdateForm1Info(this.styleOfProceedingsInfo);
@@ -1185,14 +1185,14 @@ export default class styleOfProceedingsActions extends Vue {
     }
 
     public resetStyleOfProceeding(){
-        console.log('reset SOP')
+        //console.log('reset SOP')
         this.showEditStyleOfProceedingWindow = false;
         this.styleOfProceedingsInfo.manualSop = [];
         this.UpdateForm1Info(this.styleOfProceedingsInfo);
     }
 
     public cancelStyleOfProceeding(){
-        console.log('cancel SOP')        
+        //console.log('cancel SOP')        
         this.showEditStyleOfProceedingWindow = false;
     }
 

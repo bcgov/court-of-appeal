@@ -492,7 +492,7 @@ export default class FillForm1 extends Vue {
         if (this.accountInfo?.accountUsers?.length > 1 && this.form1AccessInfo.length > 0){
             for (const accessInfo of this.form1AccessInfo){
 
-                console.log(accessInfo);
+                //console.log(accessInfo);
                 if (accessInfo.readOnly){
                     data.readOnlyUsers.push(accessInfo.user.clientId);
                 } else if (accessInfo.update){
