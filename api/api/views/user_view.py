@@ -1,3 +1,5 @@
+import mimetypes
+
 from django.http import (
     HttpResponseForbidden
 )
@@ -31,6 +33,11 @@ class UserView(APIView):
         info = build_get_user_object(logged_in, request)
 
         info["location"] = logged_in and request.user.location
+        info["efiling_allowed_mime_types"] = list(dict.fromkeys(
+            mime_type for extension in settings.EFILING_ALLOWED_FILE_EXTENSIONS
+            for mime_type in [mimetypes.guess_type("file." + extension)[0]]
+            if mime_type and (mime_type == "application/pdf" or mime_type.startswith("image/"))
+        ))
         info["stats"] = user_authorized_for_stats(request)        
         ret = Response(info)                
         ret.set_cookie("csrftoken", get_token(request))
