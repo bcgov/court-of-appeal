@@ -269,7 +269,8 @@
                             <span style="font-size:20px; transform:translate(0,-17px);" class="fa fa-plus"></span>                            
                         </label>
                     </div>
-                    <input id="inputfile" type="file" multiple style="display: none;" accept="application/pdf,image/x-png,image/jpeg" @change="handleSelectedFile" onclick="this.value=null;">
+                    <input id="inputfile" type="file" multiple style="display: none;" :accept="uploadAccept" @change="handleSelectedFile" onclick="this.value=null;">
+                    <b-alert variant="danger" :show="!!uploadError">{{ uploadError }}</b-alert>
                     <p class="text-center m-0 text-info">Drag and Drop the PDF documents or JPG/PNG images here,</p>
                     <p class="text-center m-0 text-info" > or click here to Browse for files</p>
                 </b-card>
@@ -409,6 +410,7 @@
 </template>
 
 <script lang="ts">
+import { allFilesSupported, getUploadAccept, getUnsupportedUploadMessage } from '@/components/utils/fileUpload';
 import { Component, Vue, Watch } from 'vue-property-decorator';
 import { namespace } from "vuex-class";
 
@@ -501,6 +503,9 @@ export default class ChecklistOrders extends Vue {
     submitting = false;
         
     supportingFile = null;
+    uploadError = '';
+    get allowedUploadMimeTypes(): string[] { return this.$store.state.Common.allowedUploadMimeTypes; }
+    get uploadAccept(): string { return getUploadAccept(this.allowedUploadMimeTypes); }
     selectedDocumentTypeState = true;
     selectedSupportingDocumentState = true;
     fileType = "";    
@@ -782,7 +787,12 @@ export default class ChecklistOrders extends Vue {
 
         if (files && files[0]) 
         {
-            this.supportingFile = files;            
+            this.uploadError = '';
+            if (!allFilesSupported(files, this.allowedUploadMimeTypes)) {
+                this.uploadError = getUnsupportedUploadMessage(this.allowedUploadMimeTypes);
+                return;
+            }
+            this.supportingFile = Array.from(files as FileList);
             this.showTypeOfDocuments= true;
         }
     } 
@@ -799,7 +809,12 @@ export default class ChecklistOrders extends Vue {
         
         if (event.target.files && event.target.files[0]) 
         {
-            this.supportingFile = event.target.files;
+            this.uploadError = '';
+            if (!allFilesSupported(event.target.files, this.allowedUploadMimeTypes)) {
+                this.uploadError = getUnsupportedUploadMessage(this.allowedUploadMimeTypes);
+                return;
+            }
+            this.supportingFile = Array.from(event.target.files as FileList);
             this.showTypeOfDocuments= true;
         }
     }
