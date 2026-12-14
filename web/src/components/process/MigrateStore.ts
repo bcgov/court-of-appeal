@@ -10,12 +10,12 @@ export function   migrate(applicationData, currentVersion: string){
     //console.log(applicationData)
     
     if(appVersion == currentVersion){             
-        console.log('Similar Version')                    
+        //console.log('Similar Version')                    
         steps = applicationData.steps;
         version = applicationData.version;
         
     }else{
-        console.log('Old Version')
+        //console.log('Old Version')
         steps = migrateSteps(applicationData.steps)            
         version = currentVersion;
     }

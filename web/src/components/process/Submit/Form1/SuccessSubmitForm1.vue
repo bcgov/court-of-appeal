@@ -157,7 +157,7 @@ export default class SuccessSubmitForm1 extends Vue {
             if(response?.data?.data){            
                             
                 this.form1Data = response.data.data
-                console.log(this.form1Data)
+                //console.log(this.form1Data)
                 
                 this.mountedData = true;
             }

@@ -222,6 +222,8 @@ objects:
                   value: ${PDF_SERVICE_URL}
                 - name: EFILING_ENABLED
                   value: ${EFILING_ENABLED}
+                - name: EFILING_ALLOWED_FILE_EXTENSIONS
+                  value: ${EFILING_ALLOWED_FILE_EXTENSIONS}
                 - name: OIDC_RP_PROVIDER_ENDPOINT
                   valueFrom:
                     secretKeyRef:
@@ -412,6 +414,9 @@ parameters:
     description: EFILING Enable
     required: false
     value: "false"
+  - name: EFILING_ALLOWED_FILE_EXTENSIONS
+    description: Comma-separated file extensions accepted for e-filing uploads.
+    value: "pdf,jpg,jpeg,png"
   - name: EFILING_HUB_KEYCLOAK_BASE_URL
     displayName: EFILING authentication url
     description: EFILING authentication url

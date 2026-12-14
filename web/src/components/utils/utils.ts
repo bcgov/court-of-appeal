@@ -21,6 +21,7 @@ export const SessionManager = {
     getUserInfo: async function(store) {
         try {
             var response = await Axios.get('/user-info/');
+            store.commit("Common/setAllowedUploadMimeTypes", response.data.efiling_allowed_mime_types || ["application/pdf", "image/jpeg", "image/png"]);
             const userId = response.data.user_id;
             const loginUrl = response.data.login_uri;
             const userLocation = response.data.location;

@@ -86,7 +86,7 @@ def user_authorized_for_stats(request):
     if (isinstance(request.user, User)): 
         user_email = request.user.email
         username = request.user.username
-        stats_authorized_list = json.loads(settings.STATS_AUTHORIZED_LIST)
+        stats_authorized_list = json.loads(settings.STATS_AUTHORIZED_LIST or "[]")
 
         for person in stats_authorized_list:
             if person["email"]==user_email and person["username"]==username:

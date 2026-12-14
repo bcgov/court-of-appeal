@@ -1,4 +1,7 @@
 import hashlib
+import mimetypes
+import filetype
+from django.conf import settings
 from core.utils.json_message_response import JsonMessageResponse
 from collections import Counter
 from numpy import unique
@@ -10,7 +13,6 @@ from core.pdf import rotate_images_and_convert_pdf
 
 
 file_byte_size_limit = 1024 * 1024 * 10  # 10 MBytes
-allowed_extensions = ["pdf", "jpg", "jpeg", "gif", "png"]
 
 
 
@@ -20,8 +22,22 @@ def _file_size_too_large(size):
 
 
 def _invalid_file_extension(file):
-    extension = file.name.split(".")[-1]
-    return extension.lower() not in allowed_extensions
+    name, separator, extension = file.name.rpartition(".")
+    return not separator or not name or extension.lower() not in settings.EFILING_ALLOWED_FILE_EXTENSIONS
+
+
+def _invalid_file_content(file):
+    expected_type, _ = mimetypes.guess_type(file.name.lower())
+    try:
+        file.seek(0)
+        # Only PDFs and images are supported by the downstream PDF conversion.
+        if not expected_type or not (expected_type == "application/pdf" or expected_type.startswith("image/")):
+            return True
+        return filetype.guess_mime(file.read(261)) != expected_type
+    except (OSError, ValueError):
+        return True
+    finally:
+        file.seek(0)
 
 
 def _get_validation_errors(request_files, documents):
@@ -42,6 +58,8 @@ def _get_validation_errors(request_files, documents):
             )
         if _invalid_file_extension(file):
             return JsonMessageResponse("Wrong file format.", status=400)
+        if _invalid_file_content(file):
+            return JsonMessageResponse("Unsupported file format.", status=400)
     
 
     if _file_size_too_large(total_file_size):
@@ -72,8 +90,8 @@ def _process_incoming_files_and_documents(incoming_documents, incoming_files, ou
         files = [incoming_files[index] for index in file_indexes]
 
         # 1 PDF and 2 JPG for example, we need to split into 2 PDFs.
-        pdf_files = [x for x in files if x.name.endswith(".pdf")]
-        image_files = [x for x in files if not x.name.endswith(".pdf")]
+        pdf_files = [x for x in files if x.name.lower().endswith(".pdf")]
+        image_files = [x for x in files if not x.name.lower().endswith(".pdf")]
         
         for file in pdf_files:
             data = file.read()

@@ -88,6 +88,15 @@ MIDDLEWARE = [
 
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
 SESSION_SAVE_EVERY_REQUEST = True
+# Secure by default; set DJANGO_COOKIE_SECURE=False only for local http development.
+COOKIE_SECURE = os.getenv("DJANGO_COOKIE_SECURE", "True").lower() == "true"
+CSRF_COOKIE_SECURE = COOKIE_SECURE
+CSRF_COOKIE_SAMESITE = "Lax"
+# The SPA reads the csrftoken cookie from JS (axios xsrfCookieName), so HttpOnly must stay False.
+CSRF_COOKIE_HTTPONLY = False
+SESSION_COOKIE_SECURE = COOKIE_SECURE
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
 
 ROOT_URLCONF = "core.urls"
 
@@ -277,6 +286,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 # Efiling
 EFILING_APP_NAME = os.environ.get("EFILING_APP_NAME", "Court Of Appeal")
+EFILING_ALLOWED_FILE_EXTENSIONS = tuple(
+    extension.strip().lower().lstrip(".")
+    for extension in os.getenv(
+        "EFILING_ALLOWED_FILE_EXTENSIONS", "pdf,jpg,jpeg,png"
+    ).split(",")
+    if extension.strip()
+)
 EFILING_COURT_LEVEL = os.environ.get("EFILING_COURT_LEVEL", "A")
 EFILING_COURT_CLASS = os.environ.get("EFILING_COURT_CLASS", "O")  # https://bcgov.github.io/jag-file-submission/#/data?id=court-classification
 EFILING_COURT_DIVISION = os.environ.get("EFILING_COURT_DIVISION", "I")

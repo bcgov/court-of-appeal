@@ -11,6 +11,7 @@ class Common extends VuexModule {
     public userName = ""
     public userId = ""
     public userLocation = '';
+    public allowedUploadMimeTypes: string[] = [];
     public documentTypesJson = [];
     public userSelfRepresented = false;
     public locationsInfo: locationsInfoType[] = [];
@@ -18,6 +19,11 @@ class Common extends VuexModule {
     public accountInfo = {} as accountInfoType;
     public hearingLocationsInfo: hearingLocationsInfoType[] = [];
     public userHasStatisticsAccess = false;
+
+    @Mutation
+    public setAllowedUploadMimeTypes(mimeTypes: string[]): void {
+        this.allowedUploadMimeTypes = mimeTypes;
+    }
 
     @Mutation
     public  setUserName(userName: string): void {

@@ -312,7 +312,7 @@ export default class TableForm1 extends Vue {
 
     public resumeApplication(fileInfo: form1DataInfoType) {
         const noticeId = fileInfo.id.toString()
-        console.log(noticeId)
+        //console.log(noticeId)
         this.UpdateCurrentNoticeOfAppealId(noticeId)       
         this.$router.push({name: "start-form1", params: {caseId: noticeId}});
         
